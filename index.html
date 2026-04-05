@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summerton Diner — Summerton, South Carolina</title>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--dark:#120800;--brick:#B83018;--brick-l:#D84828;--navy:#1A2A50;--navy-l:#2A3A70;--gold:#C8A020;--gold-l:#E8C040;--cream:#F5EDD8;--text:#180C00;--muted:#7A6040;--white:#FFFDF8}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(251,248,242,.97);backdrop-filter:blur(14px);border-bottom:3px solid var(--brick)}
+.logo{font-family:'Arvo',serif;font-size:1.3rem;font-style:italic;color:var(--brick)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:600;transition:color .2s}
+.nav-links a:hover{color:var(--brick)}
+.nav-btn{background:var(--brick);color:white;padding:.65rem 1.8rem;text-decoration:none;font-size:.8rem;font-weight:700;transition:all .25s}
+.nav-btn:hover{background:var(--dark);transform:translateY(-2px)}
+.hero{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-l{background:var(--navy);padding:7rem 4rem 5rem 6rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-l::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 90% 10%,rgba(184,48,24,.3),transparent 50%)}
+.hero-bg{position:absolute;font-family:'Arvo',serif;font-size:14rem;color:rgba(255,255,255,.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-style:italic;pointer-events:none}
+.h-badge{position:relative;display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(200,160,32,.4);color:var(--gold-l);font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:.45rem 1.2rem;margin-bottom:2.5rem;width:fit-content;animation:fadeUp .8s ease both}
+.hero h1{position:relative;font-family:'Arvo',serif;font-size:clamp(2.8rem,5.5vw,5rem);color:white;line-height:1;margin-bottom:.8rem;animation:fadeUp .8s ease both .1s}
+.hero h1 em{font-style:italic;color:var(--gold-l);display:block;font-size:.65em}
+.hero-sub{position:relative;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem;animation:fadeUp .8s ease both .2s}
+.hero p{position:relative;font-size:.95rem;color:rgba(255,255,255,.55);line-height:1.9;max-width:420px;margin-bottom:3rem;font-weight:300;animation:fadeUp .8s ease both .3s}
+.hero-btns{position:relative;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s ease both .4s}
+.btn-b{background:var(--brick);color:white;padding:1rem 2.5rem;text-decoration:none;font-weight:700;font-size:.9rem;transition:all .3s;box-shadow:0 8px 24px rgba(184,48,24,.35)}
+.btn-b:hover{background:var(--brick-l);transform:translateY(-3px)}
+.btn-g{border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:1rem 2.5rem;text-decoration:none;font-weight:300;font-size:.9rem;transition:all .3s}
+.btn-g:hover{background:rgba(255,255,255,.07)}
+.hero-r{background:var(--cream);padding:4rem 3rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;position:relative}
+.hero-r::before{content:'🍗';font-size:16rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.05;pointer-events:none}
+.sc{position:relative;background:white;padding:1.4rem 2rem;border-left:4px solid var(--brick);box-shadow:0 4px 14px rgba(0,0,0,.05);transition:all .3s}
+.sc:hover{transform:translateX(4px)}
+.sc-n{font-family:'Arvo',serif;font-size:2rem;font-style:italic;color:var(--navy)}
+.sc-l{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:.2rem}
+.sc-dark{background:var(--brick);border-left-color:transparent}
+.sc-dark .sc-n{color:white;font-size:1.5rem}
+.sc-dark .sc-l{color:rgba(255,255,255,.5)}
+.strip{background:var(--brick);padding:.9rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.si{color:white;font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.about{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:center;background:var(--white)}
+.sl{font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1rem;display:block}
+.sh{font-family:'Arvo',serif;font-size:clamp(2.5rem,4vw,3.5rem);font-style:italic;color:var(--dark);line-height:1.05;margin-bottom:1.5rem}
+.sh span{color:var(--brick);font-style:normal}
+.about p{color:var(--muted);line-height:1.95;margin-bottom:1rem;font-weight:300}
+.feats{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.feat{display:flex;align-items:center;gap:1rem;padding:.9rem 1.2rem;background:var(--cream);border-left:3px solid var(--gold);transition:all .25s}
+.feat:hover{background:rgba(200,160,32,.06)}
+.fi{font-size:1.2rem;flex-shrink:0}
+.ft{font-weight:600;font-size:.88rem;color:var(--dark)}
+.qcard{background:var(--dark);padding:3rem}
+.qct{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:1.2rem;display:block}
+.qcs{color:var(--gold-l);margin-bottom:.8rem}
+.qqq{font-family:'Arvo',serif;font-style:italic;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:1rem;font-size:1.05rem}
+.qqa{color:rgba(255,255,255,.35);font-size:.75rem}
+.menu-s{padding:9rem 6rem;background:var(--cream)}
+.m-head{text-align:center;margin-bottom:5rem}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.mg{background:white;padding:2.5rem;text-align:center;border-bottom:3px solid transparent;transition:all .3s;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.mg:hover{border-color:var(--brick);transform:translateY(-6px);box-shadow:0 20px 50px rgba(184,48,24,.08)}
+.mg-i{font-size:2.5rem;margin-bottom:1rem;display:block}
+.mg-n{font-family:'Arvo',serif;font-style:italic;font-size:1.1rem;color:var(--dark);margin-bottom:.4rem}
+.mg-d{color:var(--muted);font-size:.85rem;line-height:1.7;font-weight:300}
+.reviews{padding:9rem 6rem;background:var(--navy)}
+.rh{text-align:center;margin-bottom:5rem}
+.rh .sh{color:white}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.rev{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:2.5rem;transition:all .3s}
+.rev:hover{background:rgba(184,48,24,.08);border-color:rgba(200,160,32,.2)}
+.rev-s{color:var(--gold-l);letter-spacing:3px;margin-bottom:1.2rem}
+.rev-t{font-family:'Arvo',serif;font-style:italic;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1.8rem;font-size:.97rem}
+.rev-a{display:flex;align-items:center;gap:.8rem}
+.rev-av{width:42px;height:42px;background:var(--brick);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.9rem;flex-shrink:0}
+.rev-n{color:white;font-size:.88rem;font-weight:600}
+.rev-l{color:rgba(255,255,255,.3);font-size:.72rem}
+.contact{padding:9rem 6rem;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:7rem}
+.contact h2{font-family:'Arvo',serif;font-style:italic;font-size:clamp(2.5rem,4vw,3.5rem);color:var(--dark);line-height:1;margin-bottom:1rem}
+.contact h2 span{color:var(--brick);font-style:normal}
+.contact>div>p{color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:300}
+.cl{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:center;gap:1rem;background:white;padding:1.3rem 1.8rem;border-left:3px solid transparent;transition:all .25s;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.ci:hover{border-color:var(--brick);transform:translateX(4px)}
+.ci-i{width:44px;height:44px;background:var(--brick);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+.ci-l{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.ci-v{color:var(--dark);font-size:.9rem;margin-top:.2rem;font-weight:600}
+.hcard{background:var(--dark);padding:3rem}
+.hcard h3{font-family:'Arvo',serif;font-style:italic;font-size:1.5rem;color:var(--gold-l);margin-bottom:2rem}
+.hr{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.88rem}
+.hr:last-of-type{border:none}
+.hd{color:rgba(255,255,255,.4)}
+.ht{color:var(--gold-l);font-weight:600}
+.hcl{color:rgba(255,255,255,.15)}
+.cb{display:block;text-align:center;background:var(--brick);color:white;padding:1.1rem;text-decoration:none;font-weight:700;font-size:.9rem;margin-top:2rem;transition:all .3s;box-shadow:0 8px 24px rgba(184,48,24,.3)}
+.cb:hover{background:var(--navy);transform:translateY(-2px)}
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.05);padding:2.5rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Arvo',serif;font-style:italic;font-size:1.3rem;color:white}
+.fl span{color:var(--gold-l);font-style:normal}
+.fc{color:rgba(255,255,255,.3);font-size:.75rem}
+.fls{display:flex;gap:2rem}
+.fls a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.75rem;transition:color .2s}
+.fls a:hover{color:var(--gold-l)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:960px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{grid-template-columns:1fr}.hero-r{display:none}.hero-l{padding:5rem 1.5rem 4rem}.strip{padding:1.5rem}.about,.contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}.menu-s,.reviews{padding:5rem 1.5rem}.m-grid,.rg{grid-template-columns:1fr 1fr}footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Summerton Diner</div>
+  <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Visit</a></li></ul>
+  <a href="tel:18034856835" class="nav-btn">📞 (803) 485-6835</a>
+</nav>
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-bg">Summerton</div>
+    <div class="h-badge">🍗 Summerton, SC · On I-95 · Southern Soul Food</div>
+    <h1>Summerton<br><em>Diner</em></h1>
+    <p class="hero-sub">The best fried chicken on I-95.</p>
+    <p>4.6 stars. 824 reviews. A South Carolina institution. Real Southern cooking — fried chicken, collard greens, biscuits from scratch, and a waitress who's been there over 20 years.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-b">🍗 See Menu</a>
+      <a href="tel:18034856835" class="btn-g">📞 (803) 485-6835</a>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="sc"><div class="sc-n">4.6 ⭐</div><div class="sc-l">Google Rating · 824 Reviews</div></div>
+    <div class="sc"><div class="sc-n">I-95</div><div class="sc-l">Best Stop on the Highway</div></div>
+    <div class="sc"><div class="sc-n">20+ Yrs</div><div class="sc-l">Staff Who Know You By Name</div></div>
+    <div class="sc sc-dark"><div class="sc-n">Best Fried Chicken<br>in South Carolina</div><div class="sc-l">Roadfood Approved</div></div>
+  </div>
+</section>
+<div class="strip">
+  <div class="si">🍗 Best Fried Chicken on I-95</div>
+  <div class="si">⭐ 4.6 Stars · 824 Reviews</div>
+  <div class="si">🍪 Biscuits Made From Scratch</div>
+  <div class="si">🏡 Summerton, South Carolina</div>
+</div>
+<section class="about" id="about">
+  <div>
+    <span class="sl">Our Story</span>
+    <h2 class="sh">A <span>South Carolina</span> Institution</h2>
+    <p>Roadfood featured it. Travelers on I-95 stop here on purpose. Locals have eaten here for decades. Summerton Diner is the real deal — a classic Southern meat-and-three where the fried chicken is legendary and the biscuits are made from scratch.</p>
+    <p>Our waitress Katelyn has been here for over 20 years. She'll remember your order before you do.</p>
+    <div class="feats">
+      <div class="feat"><span class="fi">🍗</span><span class="ft">Legendary fried chicken — crispy, peppery, golden perfection</span></div>
+      <div class="feat"><span class="fi">🍞</span><span class="ft">Biscuits from scratch — "the best breakfast ever while traveling"</span></div>
+      <div class="feat"><span class="fi">🥗</span><span class="ft">Fresh sides — collard greens, cornbread, real Southern cooking</span></div>
+      <div class="feat"><span class="fi">🛣️</span><span class="ft">Right on I-95 — the best decision you'll make on any road trip</span></div>
+    </div>
+  </div>
+  <div class="qcard">
+    <span class="qct">Google Review · 5 Stars</span>
+    <div class="qcs">★★★★★</div>
+    <p class="qqq">"Found this place while traveling I-95. Best breakfast ever while traveling. The definition of Southern hospitality. Katelyn our server was great. A must stop. Will be back. The fried chicken was one of the top ten all-time."</p>
+    <div class="qqa">— Google Review, Traveler on I-95</div>
+  </div>
+</section>
+<section class="menu-s" id="menu">
+  <div class="m-head">
+    <span class="sl">Our Menu</span>
+    <h2 class="sh" style="text-align:center;font-family:'Arvo',serif">Real Southern. <span style="color:var(--brick)">Real Good.</span></h2>
+  </div>
+  <div class="m-grid">
+    <div class="mg"><span class="mg-i">🍗</span><div class="mg-n">Fried Chicken</div><div class="mg-d">The dish that Roadfood raved about. Crispy, peppery, moist inside — one of the all-time greats</div></div>
+    <div class="mg"><span class="mg-i">🥩</span><div class="mg-n">Daily Meat Specials</div><div class="mg-d">Liver & onions, hamburger steak, flounder — fresh daily specials</div></div>
+    <div class="mg"><span class="mg-i">🥗</span><div class="mg-n">Southern Sides</div><div class="mg-d">Collard greens, cornbread, hash browns — made the right way</div></div>
+    <div class="mg"><span class="mg-i">🍳</span><div class="mg-n">All-Day Breakfast</div><div class="mg-d">Eggs, biscuits, sausage gravy — the best start to any road trip</div></div>
+    <div class="mg"><span class="mg-i">🥧</span><div class="mg-n">Club Sandwich</div><div class="mg-d">"A must stop" — generous portions at great prices</div></div>
+    <div class="mg"><span class="mg-i">☕</span><div class="mg-n">Sweet Tea</div><div class="mg-d">The real Southern kind — a refill is never far away</div></div>
+  </div>
+</section>
+<section class="reviews" id="reviews">
+  <div class="rh">
+    <span class="sl">What People Say</span>
+    <h2 class="sh">4.6 Stars. <em style="color:var(--gold-l)">824 Reviews.</em></h2>
+  </div>
+  <div class="rg">
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"Best breakfast ever while traveling I-95. The definition of Southern hospitality! Katelyn was great. A must stop. The fried chicken was one of the top ten all-time greats."</p><div class="rev-a"><div class="rev-av">T</div><div><div class="rev-n">Thomas K.</div><div class="rev-l">I-95 Traveler · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"Great people, great food. Good prices and good diner atmosphere. Outstanding service. Especially their club sandwich and coleslaw. A real gem on the road."</p><div class="rev-a"><div class="rev-av">B</div><div><div class="rev-n">Barbara M.</div><div class="rev-l">South Carolina · Google</div></div></div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><p class="rev-t">"The fried chicken was crispy, crunchy, peppery and golden brown. The insides were moist and succulent. One of the top ten all-time fried chickens. The warm biscuits were incredible."</p><div class="rev-a"><div class="rev-av">R</div><div><div class="rev-n">Robert F.</div><div class="rev-l">Roadfood Reviewer · Google</div></div></div></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div>
+    <span class="sl">Find Us</span>
+    <h2>Stop at <span>Summerton Diner</span></h2>
+    <p>On South Church Street in Summerton, SC — right off I-95. Open Monday through Thursday until 8PM, and Friday & Saturday mornings. The best decision you'll make on any road trip.</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">32 S Church St, Summerton, SC 29148</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">(803) 485-6835</div></div></div>
+      <div class="ci"><div class="ci-i">🛣️</div><div><div class="ci-l">Location</div><div class="ci-v">Right off I-95 · Perfect road trip stop</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <h3>Opening Hours</h3>
+      <div class="hr"><span class="hd">Mon – Thu</span><span class="ht">7:00 AM – 8:00 PM</span></div>
+      <div class="hr"><span class="hd">Fri – Sat</span><span class="ht">6:00 AM – 1:30 PM</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="hcl">Closed</span></div>
+      <a href="tel:18034856835" class="cb">📞 Call (803) 485-6835</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="fl">Summerton <span>Diner</span></div>
+  <div class="fc">© 2025 Summerton Diner · Summerton, South Carolina · All rights reserved.</div>
+  <div class="fls"><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
